@@ -1,6 +1,6 @@
 import { Drop } from "@/entities/drop";
 
-export const DROP_ON_PAGE = {
+export const DROP_ON_PAGE: Drop = {
   id: "drop-1",
   slug: "ibanez-rgd-prestige",
   sku: "PM-DR-001",
@@ -14,12 +14,17 @@ export const DROP_ON_PAGE = {
   price: 6500,
   minIncrement: 100,
   currency: "USD",
-  countdown: "04:12:00",
   quantity: 10,
   craftsmanship: "Made in Japan",
   startsAtIso: "2026-11-26T10:00:00.000Z",
   endsAtIso: "2026-11-29T20:00:00.000Z",
-  image: "/drop/ibanez-rgd-prestige.png",
+  image: "/drop/ibanez-rgd-prestige/1.png",
+  gallery: [
+    { label: "Body CNC", image: "/drop/ibanez-rgd-prestige/1.png" },
+    { label: "Headstock", image: "/drop/ibanez-rgd-prestige/2.png" },
+    { label: "Bridge Sys", image: "/drop/ibanez-rgd-prestige/3.png" },
+    { label: "Case Spec", image: "/drop/ibanez-rgd-prestige/4.png" },
+  ],
   specs: [
     { label: "Scale Length", value: '30" Baritone Scale' },
     { label: "Body Material", value: "Chambered Aircraft Aluminum" },
@@ -99,7 +104,13 @@ export const UPCOMING_DROPS: Drop[] = [
     craftsmanship: "Made in Japan",
     startsAtIso: "2026-11-26T10:00:00.000Z",
     endsAtIso: "2026-11-29T20:00:00.000Z",
-    image: "/drop/ibanez-rgd-prestige.png",
+    image: "/drop/ibanez-rgd-prestige/1.png",
+    gallery: [
+      { label: "Body CNC", image: "/drop/ibanez-rgd-prestige/1.png" },
+      { label: "Headstock", image: "/drop/ibanez-rgd-prestige/2.png" },
+      { label: "Bridge Sys", image: "/drop/ibanez-rgd-prestige/3.png" },
+      { label: "Case Spec", image: "/drop/ibanez-rgd-prestige/4.png" },
+    ],
     specs: [
       { label: "Scale Length", value: '30" Baritone Scale' },
       { label: "Body Material", value: "Chambered Aircraft Aluminum" },
@@ -131,6 +142,12 @@ export const UPCOMING_DROPS: Drop[] = [
     startsAtIso: "2026-11-27T12:00:00.000Z",
     endsAtIso: "2026-11-30T20:00:00.000Z",
     image: "/drop/c-7-fr-s-apocalypse.png",
+    gallery: [
+      { label: "Body CNC", image: "/drop/c-7-fr-s-apocalypse.png" },
+      { label: "Headstock", image: "/drop/c-7-fr-s-apocalypse.png" },
+      { label: "Bridge Sys", image: "/drop/c-7-fr-s-apocalypse.png" },
+      { label: "Case Spec", image: "/drop/c-7-fr-s-apocalypse.png" },
+    ],
     specs: [
       { label: "Scale Length", value: '26.5" (673 mm)' },
       { label: "Body Material", value: "Swamp Ash" },
@@ -163,6 +180,12 @@ export const UPCOMING_DROPS: Drop[] = [
     startsAtIso: "2026-11-28T18:00:00.000Z",
     endsAtIso: "2026-12-01T20:00:00.000Z",
     image: "/drop/keith-merrow-km-7mk-III.png",
+    gallery: [
+      { label: "Body CNC", image: "/drop/keith-merrow-km-7mk-III.png" },
+      { label: "Headstock", image: "/drop/keith-merrow-km-7mk-III.png" },
+      { label: "Bridge Sys", image: "/drop/keith-merrow-km-7mk-III.png" },
+      { label: "Case Spec", image: "/drop/keith-merrow-km-7mk-III.png" },
+    ],
     specs: [
       { label: "Scale Length", value: '26.5" (673 mm)' },
       { label: "Body Material", value: "Swamp Ash with Poplar Burl Top" },
@@ -198,6 +221,12 @@ export const UPCOMING_DROPS: Drop[] = [
     startsAtIso: "2026-11-30T12:00:00.000Z",
     endsAtIso: "2026-12-03T20:00:00.000Z",
     image: "/drop/c-8-multiscale-silver.png",
+    gallery: [
+      { label: "Body CNC", image: "/drop/c-8-multiscale-silver.png" },
+      { label: "Headstock", image: "/drop/c-8-multiscale-silver.png" },
+      { label: "Bridge Sys", image: "/drop/c-8-multiscale-silver.png" },
+      { label: "Case Spec", image: "/drop/c-8-multiscale-silver.png" },
+    ],
     specs: [
       { label: "Scale Length", value: '25.5"–27" Multiscale (648–685.8 mm)' },
       { label: "Body Material", value: "Mahogany" },
@@ -230,6 +259,12 @@ export const UPCOMING_DROPS: Drop[] = [
     startsAtIso: "2026-12-02T18:00:00.000Z",
     endsAtIso: "2026-12-05T20:00:00.000Z",
     image: "/drop/ibanez-p-region-rgd621ah.png",
+    gallery: [
+      { label: "Body CNC", image: "/drop/ibanez-p-region-rgd621ah.png" },
+      { label: "Headstock", image: "/drop/ibanez-p-region-rgd621ah.png" },
+      { label: "Bridge Sys", image: "/drop/ibanez-p-region-rgd621ah.png" },
+      { label: "Case Spec", image: "/drop/ibanez-p-region-rgd621ah.png" },
+    ],
     specs: [
       { label: "Scale Length", value: '26.5" (673 mm)' },
       { label: "Body Material", value: "Okoume with Ash Top" },
@@ -403,11 +438,12 @@ export const MOCK_PRODUCT = {
     { label: "Connectivity", value: "Detachable USB-C Braided Cable" },
     { label: "Weight", value: "1.85 kg" },
   ],
-  images: [
-    "/catalog/keyboard-1.png",
-    "/catalog/keyboard-2.png",
-    "/catalog/keyboard-3.png",
-    "/catalog/keyboard-4.png",
+  image: "/catalog/keyboard-1.png",
+  gallery: [
+    { label: "Angle-1", image: "/catalog/keyboard-1.png" },
+    { label: "Angle-2", image: "/catalog/keyboard-2.png" },
+    { label: "Angle-3", image: "/catalog/keyboard-3.png" },
+    { label: "Angle-4", image: "/catalog/keyboard-4.png" },
   ],
 };
 
