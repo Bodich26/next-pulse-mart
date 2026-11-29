@@ -9,7 +9,16 @@ export default function Home() {
 
   return (
     <>
-      <NextDrop drop={featuredDrop} />
+      <NextDrop
+        title={featuredDrop.title}
+        price={featuredDrop.price}
+        image={featuredDrop.image}
+        startsAtIso={featuredDrop.startsAtIso}
+        endsAtIso={featuredDrop.endsAtIso}
+        quantity={featuredDrop.quantity}
+        slug={featuredDrop.slug}
+        craftsmanship={featuredDrop.craftsmanship}
+      />
 
       <CatalogCore catalogItems={CORE_CATALOG} />
       <UpcomingDrops drops={restDrops} />

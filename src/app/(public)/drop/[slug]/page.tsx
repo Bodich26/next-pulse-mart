@@ -7,8 +7,7 @@ import {
   PriceFormat,
 } from "@/shared";
 import { TechnicalProductSpecs } from "@/widgets/product-details";
-import Image from "next/image";
-import { DropCountdown } from "@/entities/drop";
+import { DropCountdown, DropGallery } from "@/entities/drop";
 interface AuctionPageProps {
   params: Promise<{
     slug: string;
@@ -55,37 +54,11 @@ export default async function Drop({ params }: AuctionPageProps) {
             </h1>
 
             {/* Крупный рендер лота */}
-            <div className="mt-8">
-              <div className="relative flex h-64 w-full items-center justify-center overflow-hidden rounded-2xl bg-muted border border-border/50">
-                <Image
-                  src={drop.image}
-                  alt={drop.title}
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                  className="h-full w-full object-contain"
-                />
-              </div>
-            </div>
-
-            {/* Миниатюры ракурсов */}
-            <div className="mt-4 grid grid-cols-4 gap-3">
-              {["Body CNC", "Headstock", "Bridge Sys", "Case Spec"].map(
-                (view, idx) => (
-                  <Button
-                    key={view}
-                    type="button"
-                    className={`${
-                      idx === 0
-                        ? "bg-primary text-primary-foreground shadow-2xs font-semibold"
-                        : "bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground"
-                    }`}
-                  >
-                    {view}
-                  </Button>
-                ),
-              )}
-            </div>
+            <DropGallery
+              imageGallery={drop.gallery}
+              dropTitle={drop.title}
+              dropImage={drop.image}
+            />
 
             {/* Описание лота */}
             <div className="mt-8 border-t border-border pt-6">

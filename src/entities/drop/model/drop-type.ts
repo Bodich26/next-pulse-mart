@@ -1,8 +1,12 @@
 export type DropStatus = "SCHEDULED" | "LIVE" | "ENDED";
 
-export interface DropSpec {
+export interface IDropSpec {
   label: string;
   value: string;
+}
+export interface IDropGallery {
+  label: string;
+  image: string;
 }
 
 export interface Drop {
@@ -23,8 +27,8 @@ export interface Drop {
   endsAtIso: string;
   antiSnipeSeconds?: number;
   image: string;
-  gallery?: string[];
-  specs: DropSpec[];
+  gallery: IDropGallery[];
+  specs: IDropSpec[];
 }
 
 export type UpcomingDropCardProps = Pick<
@@ -37,6 +41,18 @@ export type UpcomingDropCardProps = Pick<
   | "miniDescription"
   | "slug"
   | "status"
+>;
+
+export type NextDropCardProps = Pick<
+  Drop,
+  | "title"
+  | "price"
+  | "image"
+  | "startsAtIso"
+  | "endsAtIso"
+  | "quantity"
+  | "slug"
+  | "craftsmanship"
 >;
 
 //-------

@@ -19,6 +19,10 @@ export interface ProductSpec {
   label: string;
   value: string;
 }
+export interface IProductGallery {
+  label: string;
+  image: string;
+}
 
 export interface ProductSpecsProps {
   specs: ProductSpec[];

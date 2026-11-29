@@ -1,14 +1,10 @@
-import { Drop, DropCountdown } from "@/entities/drop";
+import { NextDropCardProps, DropCountdown } from "@/entities/drop";
 import { Card, DetailPanel, PriceFormat } from "@/shared";
 import { ArrowRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-type Props = {
-  drop: Drop;
-};
-
-export const NextDrop = ({ drop }: Props) => {
+export const NextDrop = (drop: NextDropCardProps) => {
   return (
     <section
       aria-labelledby="featured-auction-heading"
