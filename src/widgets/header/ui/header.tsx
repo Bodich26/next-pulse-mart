@@ -29,7 +29,7 @@ export const Header = () => {
           </button>
 
           <Link
-            href="/checkout"
+            href="/cart"
             aria-label="Shopping bag with 4 items"
             className="relative flex items-center gap-1.5 rounded-full bg-muted px-3 py-1.5 font-medium text-foreground hover:bg-muted/80 transition-colors"
           >
