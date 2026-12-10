@@ -43,7 +43,7 @@ export default function Cart() {
   const totalAmount = subtotal + shippingCost;
 
   return (
-    <>
+    <div className="space-y-8">
       <NavTrail
         items={[
           { label: "Home", href: "/" },
@@ -403,6 +403,6 @@ export default function Cart() {
           </div>
         </aside>
       </form>
-    </>
+    </div>
   );
 }

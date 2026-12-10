@@ -221,7 +221,7 @@ export default async function Profile({ searchParams }: ProfilePageProps) {
       {/* 2. НАВИГАЦИЯ РАЗДЕЛОВ КАБИНЕТА (TABS) */}
       <nav
         aria-label="Account Sections"
-        className="flex flex-wrap gap-2 border-b border-border pb-4 text-xs font-medium"
+        className="flex flex-wrap gap-2 border-b border-border pb-6 text-xs font-medium"
       >
         <Link
           href="/profile?tab=orders"
