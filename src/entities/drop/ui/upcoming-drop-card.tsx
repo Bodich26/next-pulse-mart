@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { UpcomingDropCardProps } from "../model/drop-type";
 import { dropFormatStartDate } from "../model/drop-format-time";
-import { StatusStyles } from "@/shared";
+import { ButtonLink, StatusStyles } from "@/shared";
 
 export const UpcomingDropCard = ({
   id,
@@ -55,13 +55,11 @@ export const UpcomingDropCard = ({
         >
           {dropFormatStartDate(startsAtIso)}
         </time>
-
-        <Link
+        <ButtonLink
+          text={"Watch Now"}
           href={`/drop/${slug}`}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-secondary px-4 py-2 text-xs font-medium text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground sm:order-1"
-        >
-          <span>Watch Now</span>
-        </Link>
+          className=" gap-1.5 rounded-full bg-secondary px-4 py-2 text-xs font-medium text-secondary-foreground transition-colors hover:bg-primary hover:text-primary-foreground sm:order-1"
+        />
       </div>
     </article>
   );

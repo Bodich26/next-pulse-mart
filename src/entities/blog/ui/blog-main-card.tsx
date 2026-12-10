@@ -2,20 +2,25 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import {
+  ButtonLink,
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
   CardTitle,
+  formatDateValue,
 } from "@/shared";
-import { BlogItem } from "../model/blog-type";
+import { TMainBlogPosts } from "../model/blog-type";
 
-interface BlogMainCardProps {
-  post: BlogItem;
-}
+type Props = {
+  post: TMainBlogPosts;
+};
 
-export const BlogMainCard = ({ post }: BlogMainCardProps) => {
+export const BlogMainCard = ({ post }: Props) => {
+  const isoDate = formatDateValue(post.publishedAt, "iso");
+  const displayDate = formatDateValue(post.publishedAt, "shortDate");
+
   return (
     <Card
       key={post.id}
@@ -45,15 +50,12 @@ export const BlogMainCard = ({ post }: BlogMainCardProps) => {
       </div>
 
       <CardFooter className="flex items-center justify-between border-t border-border px-6 py-4 text-muted-foreground">
-        <time dateTime={post.date}>{post.displayDate}</time>
-        <Link
+        <time dateTime={isoDate || undefined}>{displayDate || "Date TBD"}</time>
+        <ButtonLink
           href={`/blog/${post.slug}`}
-          aria-label={`Read more about ${post.title}`}
-          className="inline-flex items-center gap-1 font-medium text-primary"
-        >
-          <span>Read</span>
-          <ChevronRight className="h-3.5 w-3.5" />
-        </Link>
+          text="Read Post"
+          IconComponent={ChevronRight}
+        />
       </CardFooter>
     </Card>
   );
