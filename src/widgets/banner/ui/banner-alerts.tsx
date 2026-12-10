@@ -1,4 +1,4 @@
-import { Button } from "@/shared";
+import { EmailSubscriptionForm } from "@/features/email-subscription";
 
 export const BannerAlerts = () => {
   return (
@@ -21,47 +21,7 @@ export const BannerAlerts = () => {
           notifications before 01/01 custom shop auctions go live.
         </p>
       </div>
-
-      <form
-        id={"form-rhf-subscribe"}
-        className="flex flex-col gap-3 sm:flex-row lg:col-span-5 text-xs"
-      >
-        {/* <FieldGroup>
-          <Controller
-            name="title"
-            control={form.control}
-            render={({ field, fieldState }) => (
-              <Field data-invalid={fieldState.invalid}>
-                <FieldLabel htmlFor="form-rhf-demo-title">Bug Title</FieldLabel>
-                <Input
-                  {...field}
-                  id="form-rhf-demo-title"
-                  aria-invalid={fieldState.invalid}
-                  placeholder="Login button not working on mobile"
-                  autoComplete="off"
-                />
-                {fieldState.invalid && (
-                  <FieldError errors={[fieldState.error]} />
-                )}
-              </Field>
-            )}
-          />
-        </FieldGroup> */}
-        <label htmlFor="blog-subscribe-email" className="sr-only">
-          Email address
-        </label>
-        <input
-          id="blog-subscribe-email"
-          name="email"
-          type="email"
-          required
-          placeholder="you@domain.com"
-          className="w-full rounded-full border border-input bg-muted/40 px-5 py-3.5 text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:bg-background focus:outline-none"
-        />
-        <Button type="submit" className="px-6" form="form-rhf-subscribe">
-          Subscribe
-        </Button>
-      </form>
+      <EmailSubscriptionForm />
     </section>
   );
 };
