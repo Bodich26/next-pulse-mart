@@ -1,4 +1,10 @@
+import {
+  TBlogPosts,
+  TFeaturedBlogPosts,
+  TMainBlogPosts,
+} from "@/entities/blog";
 import { Drop } from "@/entities/drop";
+import { Headphones, Sliders, Sparkles, Wrench } from "lucide-react";
 
 export const DROP_ON_PAGE: Drop = {
   id: "drop-1",
@@ -286,15 +292,14 @@ export const UPCOMING_DROPS: Drop[] = [
   },
 ];
 
-export const NEWS_POSTS = [
+export const MAIN_BLOG_POSTS: TMainBlogPosts[] = [
   {
     id: "news-1",
     category: "Craftsmanship",
     title: "Inside the Custom Shop",
     excerpt:
       "How we mill aerospace-grade aluminum bodies for extended-range instruments.",
-    date: "2026-11-10",
-    displayDate: "Nov 10, 2026",
+    publishedAt: "2026-11-10T00:00:00.000Z",
     image: "/blogs/blog-1.jpg",
     slug: "inside-the-custom-shop",
   },
@@ -304,8 +309,7 @@ export const NEWS_POSTS = [
     title: "Precision in the Digital Era",
     excerpt:
       "Stripping away visual noise: the philosophy behind clean hardware architecture.",
-    date: "2026-11-05",
-    displayDate: "Nov 05, 2026",
+    publishedAt: "2026-11-05T00:00:00.000Z",
     image: "/blogs/blog-2.jpg",
     slug: "austere-design",
   },
@@ -315,10 +319,66 @@ export const NEWS_POSTS = [
     title: "The Sound of Drop Gear",
     excerpt:
       "Acoustic testing and tactile switch calibration for extreme studio sessions.",
-    date: "2026-10-28",
-    displayDate: "Oct 28, 2026",
+    publishedAt: "2026-10-28T00:00:00.000Z",
     image: "/blogs/blog-3.jpg",
     slug: "sound-of-drop-gear",
+  },
+];
+
+export const FEATURED_BLOG_POST: TFeaturedBlogPosts = {
+  slug: "building-zero-latency-75-cnc-deck",
+  category: "Custom Keyboards",
+  publishedAt: "2026-12-04T00:00:00.000Z",
+  title:
+    "Inside the Cyber-Deck 75%: CNC Brass Weights, Gasket Mounts & Acoustic Dampening",
+  excerpt:
+    "How we milled a 1.9 kg aluminum chassis, tuned plate flex for tactile switches, and eliminated case ping without stuffing the board with cheap foam.",
+  author: "Bohdan K.",
+  authorRole: "Hardware Design",
+};
+
+export const BLOG_POSTS: TBlogPosts[] = [
+  {
+    id: "dsfsdfewf2",
+    slug: "open-back-vs-closed-back-studio-monitoring",
+    category: "Studio & Audio",
+    publishedAt: "2026-11-28T00:00:00.000Z",
+    title:
+      "Open-Back vs. Closed-Back: Choosing Headphones for Late-Night Mixing",
+    excerpt:
+      "A practical breakdown of soundstage, low-end accuracy, and bleed when tracking high-gain guitars or balancing dense mixes.",
+    icon: Headphones,
+  },
+  {
+    id: "dsfsdfewf2",
+    slug: "dialing-tight-low-end-extended-range-guitars",
+    category: "Guitar & Tone",
+    publishedAt: "2026-11-19T00:00:00.000Z",
+    title:
+      "Keeping Drop G Tight: String Tension, Scale Length & Analog Preamp Gain Staging",
+    excerpt:
+      "Why muddy low frequencies happen before your signal even hits the amp—and how to fix string gauge ratios and pick attack first.",
+    icon: Sliders,
+  },
+  {
+    id: "dsfsdfewf2",
+    slug: "lubing-stabilizers-and-switch-housing-guide",
+    category: "Custom Keyboards",
+    publishedAt: "2026-11-11T00:00:00.000Z",
+    title: "Zero-Rattle Stabilizers: Bench Setup & Maintenance Checklist",
+    excerpt:
+      "Step-by-step wire balancing, syringe lube dosing, and housing tolerances so your spacebar sounds clean out of the box.",
+    icon: Wrench,
+  },
+  {
+    id: "dsfsdfewf2",
+    slug: "how-single-lot-custom-drops-work",
+    category: "Workshop Logs",
+    publishedAt: "2026-11-02T00:00:00.000Z",
+    title: "Behind Our 01 / 01 Custom Shop Drops & Serialized Builds",
+    excerpt:
+      "Why we reserve live auctions strictly for one-off anodized prototypes, custom-wound pickups, and hand-finished instruments.",
+    icon: Sparkles,
   },
 ];
 

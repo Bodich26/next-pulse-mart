@@ -1,6 +1,6 @@
 import { NextDropCardProps, DropCountdown } from "@/entities/drop";
-import { Card, DetailPanel, PriceFormat } from "@/shared";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ButtonLink, Card, DetailPanel, PriceFormat } from "@/shared";
+import { ArrowRight, ChevronRight, Sparkles } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -74,14 +74,12 @@ export const NextDrop = (drop: NextDropCardProps) => {
               </div>
             </dl>
           </div>
-
-          <Link
+          <ButtonLink
             href={`/drop/${drop.slug}`}
-            className="mt-8 gap-2 flex w-full items-center justify-center rounded-full bg-primary px-6 py-1.5 text-sm font-medium text-primary-foreground shadow-xs transition-all hover:bg-primary/90 active:scale-[0.99]"
-          >
-            Go to buy
-            <ArrowRight className="h-4 w-4" />
-          </Link>
+            text="Go to buy"
+            IconComponent={ChevronRight}
+            className="px-5 py-2.5 bg-primary mt-8 gap-2 flex w-full items-center justify-center text-primary-foreground transition-all hover:bg-primary/90"
+          />
         </DetailPanel>
       </Card>
     </section>

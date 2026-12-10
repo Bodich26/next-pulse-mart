@@ -1,11 +1,11 @@
 import { BlogMainCard } from "@/entities/blog";
-import { BlogItem } from "@/entities/blog";
+import { TMainBlogPosts } from "@/entities/blog";
 
-interface FeaturedNewsProps {
-  posts: BlogItem[];
+interface Props {
+  posts: TMainBlogPosts[];
 }
 
-export const FeaturedBlogs = ({ posts }: FeaturedNewsProps) => {
+export const MainBlogs = ({ posts }: Props) => {
   return (
     <section aria-labelledby="pulse-logs-heading">
       <div className="mb-6">
