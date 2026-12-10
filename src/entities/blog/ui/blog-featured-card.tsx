@@ -1,5 +1,5 @@
 import { ButtonLink, formatDateValue } from "@/shared";
-import { BookOpen, ChevronRight, Clock } from "lucide-react";
+import { BookOpen, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { TFeaturedBlogPosts } from "../model/blog-type";
 
