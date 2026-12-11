@@ -1,6 +1,7 @@
 import { OrderAccordion, TOrderRecord } from "@/entities/order";
-import { HeaderUser } from "@/entities/user";
-import { ProfileTabs } from "./profile-tabs";
+import { HeaderUser, TUserProfile } from "@/entities/user";
+import { ProfileTab, ProfileTabs } from "./profile-tabs";
+import { ProfileSecurityForm } from "@/features/profile";
 
 type ProfileWorkspaceProps = {
   user: TUserProfile;

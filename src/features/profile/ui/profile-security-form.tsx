@@ -1,6 +1,4 @@
-// features/update-profile-security/ui/ProfileSecurityForm.tsx
 "use client";
-
 import {
   Button,
   Field,
@@ -60,7 +58,7 @@ export const ProfileSecurityForm = ({
         noValidate
         className="mt-6 space-y-5 text-xs"
       >
-        <FieldGroup className="space-y-5">
+        <FieldGroup className="space-y-5 gap-4">
           <Controller
             name="name"
             control={form.control}
