@@ -10,6 +10,11 @@ export interface Product {
   stockCount: number;
 }
 
+export type ProductSummaryCardProps = {
+  product: Pick<Product, "slug" | "title" | "sku" | "image">;
+  quantity: number;
+};
+
 export type ProductRelatedCardType = Pick<
   Product,
   "id" | "title" | "price" | "image" | "slug"
