@@ -118,7 +118,7 @@ export const CheckoutSummary = ({
                   <Button
                     type="button"
                     onClick={handleApplyPromo}
-                    className="h-auto shrink-0 rounded-2xl px-4 py-2.5 text-xs font-medium"
+                    className="h-auto shrink-0 px-4 py-2.5 text-xs font-medium"
                   >
                     Apply
                   </Button>
@@ -173,7 +173,7 @@ export const CheckoutSummary = ({
           type="submit"
           form="checkout-form"
           disabled={form.formState.isSubmitting || items.length === 0}
-          className="flex h-auto w-full items-center justify-center gap-2 rounded-full py-4 text-sm font-medium"
+          className="flex h-auto w-full items-center justify-center gap-2 py-2.5 text-sm font-medium"
         >
           <span>
             {form.formState.isSubmitting

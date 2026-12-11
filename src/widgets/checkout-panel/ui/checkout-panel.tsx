@@ -16,7 +16,7 @@ const INITIAL_CART_ITEMS: CartItem[] = CART_ITEMS.map((item) => ({
     slug: item.id,
     title: item.title,
     sku: item.sku,
-    unitPrice: item.unitPrice,
+    price: item.price,
   },
 }));
 
