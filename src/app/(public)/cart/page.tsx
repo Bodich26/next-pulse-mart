@@ -1,6 +1,5 @@
 import { NavTrail } from "@/shared";
-import { CheckoutOrderFrom } from "@/features/checkout-order";
-import { OrderSummary } from "@/widgets/order-summary";
+import { CheckoutPanel } from "@/widgets/checkout-panel";
 
 export default function Cart() {
   return (
@@ -21,10 +20,7 @@ export default function Cart() {
         </h1>
       </div>
 
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
-        <CheckoutOrderFrom />
-        <OrderSummary />
-      </div>
+      <CheckoutPanel />
     </div>
   );
 }

@@ -22,7 +22,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const isAvailable = product.stockCount > 0;
 
   return (
-    <Card className="group flex flex-col justify-between rounded-3xl bg-card text-card-foreground shadow-sm border border-border transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+    <Card className="group flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <div>
         <CardHeader className="flex items-center justify-between text-[11px] font-medium">
           <span className="text-muted-foreground">{product.sku}</span>

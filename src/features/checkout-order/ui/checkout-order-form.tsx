@@ -1,228 +1,404 @@
+"use client";
+import {
+  Card,
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
+  RadioGroup,
+  RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/shared";
 import { Cpu, CreditCard } from "lucide-react";
+import { Controller } from "react-hook-form";
+import { useCheckoutForm } from "../model/use-checkout-form";
+
+const COUNTRY_LABELS = {
+  UA: "Ukraine",
+  PL: "Poland",
+  DE: "Germany",
+  US: "United States",
+} as const;
 
 export const CheckoutOrderFrom = () => {
+  const { form, handleCheckout, submitResult } = useCheckoutForm();
+
   return (
-    <form className="space-y-8 lg:col-span-7" id="checkout-form">
+    <form
+      id="checkout-form"
+      onSubmit={form.handleSubmit(handleCheckout)}
+      noValidate
+      className="space-y-8 lg:col-span-7"
+    >
       {/* Блок 1: Идентификация получателя */}
-      <fieldset className="space-y-5 rounded-3xl border border-border bg-card p-8 text-card-foreground shadow-xs">
+      <Card className="space-y-1 p-8">
         <p className="px-2 text-xs font-bold uppercase tracking-wider text-foreground">
           01 // Recipient Identification
         </p>
 
-        <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
-          <div>
-            <label
-              htmlFor="full-name"
-              className="block font-medium text-muted-foreground"
-            >
-              Full Name / Callsign *
-            </label>
-            <input
-              id="full-name"
-              name="fullName"
-              type="text"
-              required
-              defaultValue="Bohdan K."
-              placeholder="Enter full name"
-              className="mt-2 w-full rounded-2xl border border-input bg-muted/40 px-4 py-3 text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:bg-background focus:outline-none"
-            />
-          </div>
+        <FieldGroup className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
+          <Controller
+            name="fullName"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel
+                  htmlFor="checkout-full-name"
+                  className="text-muted-foreground"
+                >
+                  Full Name / Callsign *
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="checkout-full-name"
+                  type="text"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="Enter full name"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
 
-          <div>
-            <label
-              htmlFor="phone"
-              className="block font-medium text-muted-foreground"
-            >
-              Contact Phone *
-            </label>
-            <input
-              id="phone"
-              name="phone"
-              type="tel"
-              required
-              placeholder="+380 (XX) XXX-XX-XX"
-              className="mt-2 w-full rounded-2xl border border-input bg-muted/40 px-4 py-3 text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:bg-background focus:outline-none"
-            />
-          </div>
+          <Controller
+            name="phone"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field data-invalid={fieldState.invalid}>
+                <FieldLabel
+                  htmlFor="checkout-phone"
+                  className="text-muted-foreground"
+                >
+                  Contact Phone *
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="checkout-phone"
+                  type="tel"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="+380 (XX) XXX-XX-XX"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
 
-          <div className="sm:col-span-2">
-            <label
-              htmlFor="email"
-              className="block font-medium text-muted-foreground"
-            >
-              Email for Telemetry &amp; Tracking *
-            </label>
-            <input
-              id="email"
-              name="email"
-              type="email"
-              required
-              defaultValue="operator@pulsemart.io"
-              placeholder="operator@domain.com"
-              className="mt-2 w-full rounded-2xl border border-input bg-muted/40 px-4 py-3 text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:bg-background focus:outline-none"
-            />
-          </div>
-        </div>
-      </fieldset>
+          <Controller
+            name="email"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field
+                data-invalid={fieldState.invalid}
+                className="sm:col-span-2"
+              >
+                <FieldLabel
+                  htmlFor="checkout-email"
+                  className="text-muted-foreground"
+                >
+                  Email for Telemetry &amp; Tracking *
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="checkout-email"
+                  type="email"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="operator@domain.com"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+        </FieldGroup>
+      </Card>
 
       {/* Блок 2: Логистика и адрес доставки */}
-      <fieldset className="space-y-6 rounded-3xl border border-border bg-card p-8 text-card-foreground shadow-xs">
+      <Card className="space-y-1 p-8 text-card-foreground shadow-xs">
         <p className="px-2 text-xs font-bold uppercase tracking-wider text-foreground">
           02 // Logistics &amp; Dispatch Sector
         </p>
 
         {/* Выбор способа доставки */}
-        <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
-          <label className="relative flex cursor-pointer items-start gap-3 rounded-2xl border-2 border-primary bg-primary/5 p-4 transition-all">
-            <input
-              type="radio"
-              name="shippingMethod"
-              value="courier"
-              defaultChecked
-              className="mt-1 accent-primary"
-            />
-            <div>
-              <span className="block font-bold text-foreground">
-                Armored Courier // $25
-              </span>
-              <span className="mt-1 block text-[11px] text-muted-foreground">
-                Direct door-to-door insured freight (2–4 business days).
-              </span>
-            </div>
-          </label>
+        <Controller
+          name="shippingMethod"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <RadioGroup
+                name={field.name}
+                value={field.value}
+                onValueChange={field.onChange}
+                className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2"
+              >
+                <FieldLabel
+                  htmlFor="shipping-courier"
+                  className={`border-2 relative flex cursor-pointer items-start gap-3 rounded-2xl p-4 font-normal transition-all ${
+                    field.value === "courier"
+                      ? "border-primary bg-primary/5"
+                      : "border-border bg-muted/40 hover:border-ring"
+                  }`}
+                >
+                  <RadioGroupItem
+                    value="courier"
+                    id="shipping-courier"
+                    className="mt-1"
+                  />
+                  <div>
+                    <span className="block font-bold text-foreground">
+                      Armored Courier // $25
+                    </span>
+                    <span className="mt-1 block text-[11px] text-muted-foreground">
+                      Direct door-to-door insured freight (2–4 business days).
+                    </span>
+                  </div>
+                </FieldLabel>
 
-          <label className="relative flex cursor-pointer items-start gap-3 rounded-2xl border border-border bg-muted/40 p-4 transition-all hover:border-ring">
-            <input
-              type="radio"
-              name="shippingMethod"
-              value="terminal"
-              className="mt-1 accent-primary"
-            />
-            <div>
-              <span className="block font-bold text-foreground">
-                Locker Terminal // Free
-              </span>
-              <span className="mt-1 block text-[11px] text-muted-foreground">
-                Automated 24/7 pickup point via encrypted PIN code.
-              </span>
-            </div>
-          </label>
-        </div>
+                <FieldLabel
+                  htmlFor="shipping-terminal"
+                  className={`border relative flex cursor-pointer items-start gap-3 rounded-2xl p-4 font-normal transition-all ${
+                    field.value === "terminal"
+                      ? "border-primary bg-primary/5"
+                      : "border-border bg-muted/40 hover:border-ring"
+                  }`}
+                >
+                  <RadioGroupItem
+                    value="terminal"
+                    id="shipping-terminal"
+                    className="mt-1"
+                  />
+                  <div>
+                    <span className="block font-bold text-foreground">
+                      Locker Terminal // Free
+                    </span>
+                    <span className="mt-1 block text-[11px] text-muted-foreground">
+                      Automated 24/7 pickup point via encrypted PIN code.
+                    </span>
+                  </div>
+                </FieldLabel>
+              </RadioGroup>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
 
         {/* Поля адреса */}
-        <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-6">
-          <div className="sm:col-span-3">
-            <label
-              htmlFor="country"
-              className="block font-medium text-muted-foreground"
-            >
-              Country / Region *
-            </label>
-            <select
-              id="country"
-              name="country"
-              defaultValue="UA"
-              className="mt-2 w-full rounded-2xl border border-input bg-muted/40 px-4 py-3 text-foreground transition-colors focus:border-ring focus:bg-background focus:outline-none"
-            >
-              <option value="UA">Ukraine</option>
-              <option value="PL">Poland</option>
-              <option value="DE">Germany</option>
-              <option value="US">United States</option>
-            </select>
-          </div>
+        <FieldGroup className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-6">
+          <Controller
+            name="country"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field
+                data-invalid={fieldState.invalid}
+                className="sm:col-span-3"
+              >
+                <FieldLabel
+                  htmlFor="checkout-country"
+                  className="text-muted-foreground"
+                >
+                  Country / Region *
+                </FieldLabel>
+                <Select
+                  name={field.name}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                >
+                  <SelectTrigger
+                    id="checkout-country"
+                    aria-invalid={fieldState.invalid}
+                  >
+                    <SelectValue placeholder="Select country" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Object.entries(COUNTRY_LABELS).map(([code, label]) => (
+                      <SelectItem key={code} value={code} className="text-xs">
+                        {label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
 
-          <div className="sm:col-span-3">
-            <label
-              htmlFor="city"
-              className="block font-medium text-muted-foreground"
-            >
-              City *
-            </label>
-            <input
-              id="city"
-              name="city"
-              type="text"
-              required
-              placeholder="Kyiv / Lviv..."
-              className="mt-2 w-full rounded-2xl border border-input bg-muted/40 px-4 py-3 text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:bg-background focus:outline-none"
-            />
-          </div>
+          <Controller
+            name="city"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field
+                data-invalid={fieldState.invalid}
+                className="sm:col-span-3"
+              >
+                <FieldLabel
+                  htmlFor="checkout-city"
+                  className="text-muted-foreground"
+                >
+                  City *
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="checkout-city"
+                  type="text"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="Kyiv / Lviv..."
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
 
-          <div className="sm:col-span-4">
-            <label
-              htmlFor="address"
-              className="block font-medium text-muted-foreground"
-            >
-              Street Address / Terminal ID *
-            </label>
-            <input
-              id="address"
-              name="address"
-              type="text"
-              required
-              placeholder="Street, building, apt..."
-              className="mt-2 w-full rounded-2xl border border-input bg-muted/40 px-4 py-3 text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:bg-background focus:outline-none"
-            />
-          </div>
+          <Controller
+            name="address"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field
+                data-invalid={fieldState.invalid}
+                className="sm:col-span-4"
+              >
+                <FieldLabel
+                  htmlFor="checkout-address"
+                  className="text-muted-foreground"
+                >
+                  Street Address / Terminal ID *
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="checkout-address"
+                  type="text"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="Street, building, apt..."
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
 
-          <div className="sm:col-span-2">
-            <label
-              htmlFor="postal-code"
-              className="block font-medium text-muted-foreground"
-            >
-              Postal Code *
-            </label>
-            <input
-              id="postal-code"
-              name="postalCode"
-              type="text"
-              required
-              placeholder="01001"
-              className="mt-2 w-full rounded-2xl border border-input bg-muted/40 px-4 py-3 text-foreground placeholder:text-muted-foreground transition-colors focus:border-ring focus:bg-background focus:outline-none"
-            />
-          </div>
-        </div>
-      </fieldset>
+          <Controller
+            name="postalCode"
+            control={form.control}
+            render={({ field, fieldState }) => (
+              <Field
+                data-invalid={fieldState.invalid}
+                className="sm:col-span-2"
+              >
+                <FieldLabel
+                  htmlFor="checkout-postal-code"
+                  className="text-muted-foreground"
+                >
+                  Postal Code *
+                </FieldLabel>
+                <Input
+                  {...field}
+                  id="checkout-postal-code"
+                  type="text"
+                  aria-invalid={fieldState.invalid}
+                  placeholder="01001"
+                />
+                {fieldState.invalid && (
+                  <FieldError errors={[fieldState.error]} />
+                )}
+              </Field>
+            )}
+          />
+        </FieldGroup>
+      </Card>
 
       {/* Блок 3: Выбор платежного шлюза */}
-      <fieldset className="space-y-4 rounded-3xl border border-border bg-card p-8 text-card-foreground shadow-xs">
+      <Card className="space-y-1 p-8 text-card-foreground shadow-xs">
         <p className="px-2 text-xs font-bold uppercase tracking-wider text-foreground">
           03 // Settlement Protocol
         </p>
 
-        <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
-          <label className="flex cursor-pointer items-center justify-between rounded-2xl border-2 border-primary bg-primary/5 p-4 transition-all">
-            <div className="flex items-center gap-3">
-              <input
-                type="radio"
-                name="paymentMethod"
-                value="card"
-                defaultChecked
-                className="accent-primary"
-              />
-              <span className="font-bold text-foreground">
-                Credit / Debit Card
-              </span>
-            </div>
-            <CreditCard className="h-4 w-4 text-primary" />
-          </label>
+        <Controller
+          name="paymentMethod"
+          control={form.control}
+          render={({ field, fieldState }) => (
+            <Field data-invalid={fieldState.invalid}>
+              <RadioGroup
+                name={field.name}
+                value={field.value}
+                onValueChange={field.onChange}
+                className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2"
+              >
+                <FieldLabel
+                  htmlFor="payment-card"
+                  className={`w-full border flex cursor-pointer items-center justify-between rounded-2xl p-4 font-normal transition-all ${
+                    field.value === "card"
+                      ? "border-primary bg-primary/5"
+                      : "border-border bg-muted/40 hover:border-ring"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <RadioGroupItem value="card" id="payment-card" />
+                    <span className="font-bold text-foreground">
+                      Credit / Debit Card
+                    </span>
+                  </div>
+                  <CreditCard className="h-4 w-4 text-primary" />
+                </FieldLabel>
 
-          <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-border bg-muted/40 p-4 transition-all hover:border-ring">
-            <div className="flex items-center gap-3">
-              <input
-                type="radio"
-                name="paymentMethod"
-                value="crypto"
-                className="accent-primary"
-              />
-              <span className="font-bold text-muted-foreground">
-                Crypto Escrow (USDT)
-              </span>
-            </div>
-            <Cpu className="h-4 w-4 text-muted-foreground" />
-          </label>
-        </div>
-      </fieldset>
+                <FieldLabel
+                  htmlFor="payment-crypto"
+                  className={`w-full border flex cursor-pointer items-center justify-between rounded-2xl p-4 font-normal transition-all ${
+                    field.value === "crypto"
+                      ? "border-primary bg-primary/5"
+                      : "border-border bg-muted/40 hover:border-ring"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <RadioGroupItem value="crypto" id="payment-crypto" />
+                    <span
+                      className={`font-bold ${
+                        field.value === "crypto"
+                          ? "text-foreground"
+                          : "text-muted-foreground"
+                      }`}
+                    >
+                      Crypto Escrow (USDT)
+                    </span>
+                  </div>
+                  <Cpu
+                    className={`h-4 w-4 ${
+                      field.value === "crypto"
+                        ? "text-primary"
+                        : "text-muted-foreground"
+                    }`}
+                  />
+                </FieldLabel>
+              </RadioGroup>
+              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
+            </Field>
+          )}
+        />
+      </Card>
+
+      {submitResult?.ok && (
+        <p role="status" className="text-xs font-medium text-emerald-600">
+          {submitResult.message}
+        </p>
+      )}
+
+      {submitResult && !submitResult.ok && (
+        <p role="alert" className="text-xs font-medium text-destructive">
+          {submitResult.message}
+        </p>
+      )}
     </form>
   );
 };
