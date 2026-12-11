@@ -17,7 +17,7 @@ export * from "./field";
 export { Logo } from "./logo";
 export { Container } from "./container";
 // export * from "./tabs";
-// export * from "./accordion";
+export * from "./accordion";
 export * from "./select";
 export * from "./radio-group";
 // export * from "./slider";
