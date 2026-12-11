@@ -15,8 +15,10 @@ import {
   SelectValue,
 } from "@/shared";
 import { Cpu, CreditCard } from "lucide-react";
-import { Controller } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 import { useCheckoutForm } from "../model/use-checkout-form";
+import { CheckoutFormData } from "../model/checkout-order-schema";
+import { TCheckoutActionResult } from "../model/checkout-order-type";
 
 const COUNTRY_LABELS = {
   UA: "Ukraine",
@@ -25,13 +27,21 @@ const COUNTRY_LABELS = {
   US: "United States",
 } as const;
 
-export const CheckoutOrderFrom = () => {
-  const { form, handleCheckout, submitResult } = useCheckoutForm();
+type CheckoutOrderFromProps = {
+  onSubmit: (values: CheckoutFormData) => Promise<void>;
+  submitResult: TCheckoutActionResult | null;
+};
+
+export const CheckoutOrderFrom = ({
+  onSubmit,
+  submitResult,
+}: CheckoutOrderFromProps) => {
+  const form = useFormContext<CheckoutFormData>();
 
   return (
     <form
       id="checkout-form"
-      onSubmit={form.handleSubmit(handleCheckout)}
+      onSubmit={form.handleSubmit(onSubmit)}
       noValidate
       className="space-y-8 lg:col-span-7"
     >

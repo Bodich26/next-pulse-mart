@@ -8,7 +8,7 @@ export const ProductSummaryCard = ({
 }: ProductSummaryCardProps) => {
   return (
     <Link
-      href={`/products/${product.slug}`}
+      href={`/product/${product.slug}`}
       className="group flex items-start gap-3 text-left"
     >
       <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-border bg-muted text-[10px] font-medium text-muted-foreground transition-colors group-hover:border-ring">
