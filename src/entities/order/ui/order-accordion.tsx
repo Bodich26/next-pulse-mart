@@ -73,7 +73,7 @@ export const OrderAccordion = ({
             </AccordionTrigger>
 
             <AccordionContent className="border-t border-border bg-muted/40 p-6 pb-6 text-xs">
-              <ul className="divide-y divide-border">
+              <ul className="divide-y divide-border space-y-4">
                 {order.items.map((item, itemIndex) => (
                   <li key={`${itemKey}-${item.sku}-${itemIndex}`}>
                     <OrderCard item={item} />

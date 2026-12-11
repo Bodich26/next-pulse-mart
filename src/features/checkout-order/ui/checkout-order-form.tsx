@@ -16,7 +16,6 @@ import {
 } from "@/shared";
 import { Cpu, CreditCard } from "lucide-react";
 import { Controller, useFormContext } from "react-hook-form";
-import { useCheckoutForm } from "../model/use-checkout-form";
 import { CheckoutFormData } from "../model/checkout-order-schema";
 import { TCheckoutActionResult } from "../model/checkout-order-type";
 

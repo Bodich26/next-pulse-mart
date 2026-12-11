@@ -10,7 +10,6 @@ import { CheckoutSummary } from "./checkout-summary";
 // Если CART_ITEMS у тебя уже имеет вид { id, sku, title, unitPrice, quantity },
 // приведи к CartItem на границе данных или маппинге
 const INITIAL_CART_ITEMS: CartItem[] = CART_ITEMS.map((item) => ({
-  quantity: item.quantity,
   product: {
     id: item.id,
     slug: item.id,
@@ -18,6 +17,7 @@ const INITIAL_CART_ITEMS: CartItem[] = CART_ITEMS.map((item) => ({
     sku: item.sku,
     price: item.price,
   },
+  quantity: item.quantity,
 }));
 
 export const CheckoutPanel = () => {
