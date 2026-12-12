@@ -11,7 +11,7 @@ export interface Product {
 }
 
 export type ProductSummaryCardProps = {
-  product: Pick<Product, "slug" | "title" | "sku" | "image">;
+  product: Pick<Product, "id" | "slug" | "title" | "sku" | "price" | "image">;
   quantity: number;
 };
 
